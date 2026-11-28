@@ -51,6 +51,19 @@ function obterSaidasDoDiaCircular(dia) {
     Object.values(CONFIG_HORARIOS.rotas).forEach(function (r) { lista = lista.concat(obterSaidasDoDia(r, dia)); });
     return Array.from(new Set(lista)).sort();
 }
+function aplicarHorariosCircular(dados) {
+    if (!dados || typeof dados !== 'object') return false;
+    var alterado = false;
+    ['uteis', 'sabado', 'domingo'].forEach(function (dia) {
+        if (!Array.isArray(dados[dia])) return;
+        var saidas = dados[dia].filter(function (h) { return typeof h === 'string' && /^\d{1,2}:\d{2}$/.test(h); });
+        CONFIG_HORARIOS.rotas.A.saidas[dia] = saidas.filter(function (h) { return horarioParaMinutos(h) < 12 * 60; });
+        CONFIG_HORARIOS.rotas.B.saidas[dia] = saidas.filter(function (h) { return horarioParaMinutos(h) >= 12 * 60; });
+        alterado = true;
+    });
+    if (alterado) VIAGENS_CIRCULAR = {};
+    return alterado;
+}
 function diasComHorariosCircular() {
     return [{ id: 'uteis', nome: 'Dias Úteis' }, { id: 'sabado', nome: 'Sábado' }, { id: 'domingo', nome: 'Domingo · não opera' }];
 }
