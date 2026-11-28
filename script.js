@@ -602,8 +602,8 @@ function openStopModal(stopId) {
   if (!ponto) return;
   const pass = encontrarPassagens(ponto.id);
   const next = pass.encontrado
-    ? { time: pass.horario, label: pass.label, minutes: pass.minutosRestantes, faixa: pass.faixa, situacao: pass.situacao, aviso: pass.aviso, tipo: pass.tipo }
-    : { time: '--', label: pass.mensagem || 'Sem horário', minutes: Number.POSITIVE_INFINITY, faixa: null, situacao: pass.situacao };
+    ? { time: pass.horario, label: pass.label, minutes: pass.minutosRestantes, situacao: pass.situacao, aviso: pass.aviso, tipo: pass.tipo }
+    : { time: '--', label: pass.mensagem || 'Sem horário', minutes: Number.POSITIVE_INFINITY, situacao: pass.situacao };
   const distancia = state.userPosition && hasCoords(ponto)
     ? distanceKm(state.userPosition.lat, state.userPosition.lng, ponto.lat, ponto.lng)
     : null;
@@ -667,7 +667,6 @@ function refreshLiveDepartures() {
       timeEl.classList.remove('now', 'waiting');
       timeEl.textContent = pass.encontrado ? pass.label : (pass.mensagem || 'Sem horário');
       timeEl.classList.add(pass.encontrado && pass.situacao === 'no_ponto' ? 'now' : 'waiting');
-      timeEl.title = pass.faixa ? 'Previsto entre ' + pass.faixa.label : '';
     }
     if (chipsWrap) {
       const now = new Date();

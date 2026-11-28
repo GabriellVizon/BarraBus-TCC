@@ -6,7 +6,7 @@ const pontos=JSON.parse(fs.readFileSync(path.join(root,'dados/pontos.json')));se
 const date=(h,m,day=11)=>new Date(2026,8,day,h,m),trip=(id,ref,route='B')=>calcularPassagensDoPonto(id,'uteis').find(p=>p.saida===ref&&p.rota===route);
 test('preserva relatos da tarde e usa 18:03 como centro do intervalo',()=>{
  for(const [id,time] of [[5,'17:20'],[36,'17:40'],[37,'17:43'],[38,'17:46'],[16,'18:03']])assert.equal(trip(id,'17:15').horario,time);
- assert.equal(trip(16,'17:15').faixa,null);
+ assert.equal(trip(16,'17:15').minutos,horarioParaMinutos('18:03'));
 });
 test('média do Jaú é obtida dos dois relatos e transferida às saídas da tarde',()=>{
  for(const ref of ['12:00','13:15','15:15','17:15','18:15'])assert.equal(trip(5,ref).minutos-horarioParaMinutos(ref),5);

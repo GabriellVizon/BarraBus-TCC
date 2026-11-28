@@ -1680,21 +1680,6 @@ body:has(.fab) .back-to-top {
     padding: 4px 8px;
 }
 
-.meta-chip.range-chip {
-    color: var(--text-secondary-muted, var(--text-secondary));
-    font-weight: 500;
-    white-space: nowrap;
-}
-
-.next-bus-faixa {
-    margin-top: 8px;
-    font-size: 12px;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.85);
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-}
-
 /* Estimate / transparency notice */
 .estimate-notice {
     display: flex;

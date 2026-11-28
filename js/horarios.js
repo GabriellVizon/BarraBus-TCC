@@ -149,15 +149,13 @@ function calcularPassagensDoPonto(pontoId, dia) {
                 if (String(id) !== String(idTrajeto) || !t) return;
                 var base = horarioParaMinutos(referencia);
                 var de = Math.round(base + t.de), ate = Math.round(base + t.ate);
-                var faixa = de === ate ? null : { de: minutosParaHorario(de), ate: minutosParaHorario(ate) };
-                if (faixa) faixa.label = faixa.de + '–' + faixa.ate;
                 passagens.push({
                     linha: 'circular', nomeLinha: 'Circular', rota: codigo,
                     nomeRota: CONFIG_HORARIOS.rotas[codigo].nome, saida: referencia,
                     pontoId: pontoId, posicao: posicao, ocorrencia: ocorrencias[id],
                     embarque: !(id === 1 && posicao === viagem.sequencia.length - 1),
                     horario: minutosParaHorario(de), minutos: de, minutosFim: ate,
-                    tipo: t.tipo, faixa: faixa, aproximado: t.tipo !== 'informado'
+                    tipo: t.tipo, aproximado: t.tipo !== 'informado'
                 });
             });
         });
