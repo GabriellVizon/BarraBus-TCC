@@ -223,7 +223,7 @@
             els.nearbyPriorityActions.addEventListener('click', function (event) {
                 if (!event.target.closest('#nearbyPriorityToggle')) return;
                 state.nearbyExpanded = !state.nearbyExpanded;
-                renderNearbyPriority(getFilteredPoints());
+                render();
             });
         }
         if (els.mapBtn) {
@@ -373,11 +373,23 @@
         });
     }
 
+    function getNearbyFitCount() {
+        return Math.max(1, Math.min(5, state.nearbyVisibleCount || 1));
+    }
+
+    function getNearbyShownCount(nearby) {
+        return state.nearbyExpanded ? nearby.length : Math.min(nearby.length, getNearbyFitCount());
+    }
+
     function render() {
         if (!els.pointsGrid) return;
         var ordered = getFilteredPoints();
         renderNearbyPriority(ordered);
-        var pontos = state.userPosition ? ordered.slice(5) : ordered;
+        // Só remove da lista geral os pontos que de fato aparecem em "Perto de você".
+        var nearby = state.userPosition
+            ? ordered.filter(function (p) { return hasCoords(p) && typeof p.distancia === 'number'; }).slice(0, 5)
+            : [];
+        var pontos = ordered.slice(getNearbyShownCount(nearby));
         var limit = 5;
         var expanded = pontos.length > limit && state.visibleCount >= pontos.length;
         var visible = expanded ? pontos : pontos.slice(0, limit);
@@ -657,8 +669,8 @@
         var allNearby = ordered.filter(function (p) {
             return hasCoords(p) && typeof p.distancia === 'number';
         }).slice(0, 5);
-        var fitCount = Math.max(1, Math.min(5, state.nearbyVisibleCount || 1));
-        var visible = state.nearbyExpanded ? allNearby : allNearby.slice(0, fitCount);
+        var fitCount = getNearbyFitCount();
+        var visible = allNearby.slice(0, getNearbyShownCount(allNearby));
         var hiddenCount = Math.max(0, allNearby.length - visible.length);
         var columns = state.nearbyExpanded ? Math.min(fitCount, allNearby.length) : Math.min(fitCount, visible.length);
         els.nearbyPriorityGrid.style.setProperty('--nearby-columns', String(Math.max(1, columns)));
