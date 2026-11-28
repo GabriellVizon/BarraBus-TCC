@@ -1633,10 +1633,6 @@ body:has(.fab) .back-to-top {
     min-width: 0;
 }
 
-.card-next-time.now {
-    color: var(--green);
-}
-
 .card-next-time.waiting {
     color: var(--red);
 }

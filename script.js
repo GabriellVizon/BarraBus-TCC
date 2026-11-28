@@ -415,7 +415,7 @@ function renderStopCard(ponto) {
   const mapDisabled = hasCoords(ponto) ? '' : 'disabled';
   const routeUrl = hasCoords(ponto) ? 'https://www.google.com/maps/dir/?api=1&destination=' + ponto.lat + ',' + ponto.lng : '';
   const isFav = typeof Favorites !== 'undefined' && Favorites.isFavorite(String(ponto.id));
-  const nextClass = nextInfo.encontrado ? (nextInfo.situacao === 'no_ponto' ? 'now' : 'waiting') : 'waiting';
+  const nextClass = 'waiting';
   const nextTimeText = nextInfo.encontrado ? nextInfo.label : (nextInfo.mensagem || 'Sem horário');
   const chipsVisiveis = scheduleTimes.slice(0, 4);
   const chipsExtras = Math.max(0, scheduleTimes.length - 4);
@@ -666,7 +666,7 @@ function refreshLiveDepartures() {
     if (timeEl) {
       timeEl.classList.remove('now', 'waiting');
       timeEl.textContent = pass.encontrado ? pass.label : (pass.mensagem || 'Sem horário');
-      timeEl.classList.add(pass.encontrado && pass.situacao === 'no_ponto' ? 'now' : 'waiting');
+      timeEl.classList.add('waiting');
       timeEl.title = pass.faixa ? 'Previsto entre ' + pass.faixa.label : '';
     }
     if (chipsWrap) {

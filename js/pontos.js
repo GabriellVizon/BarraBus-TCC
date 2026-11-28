@@ -407,7 +407,7 @@
 
     function renderPointCard(ponto) {
         var next = typeof apresentarProximaCircular === 'function' ? apresentarProximaCircular(ponto.id) : { encontrado: false, label: 'Sem horário' };
-        var nextClass = next.encontrado && next.situacao === 'no_ponto' ? 'now' : 'waiting';
+        var nextClass = 'waiting';
         var selected = Number(ponto.id) === Number(state.selectedPointId) ? ' selected' : '';
         var isFav = typeof Favorites !== 'undefined' && Favorites.isFavorite(String(ponto.id));
         var distancia = getDistanceText(ponto);
@@ -805,7 +805,7 @@
             var next = typeof apresentarProximaCircular === 'function' ? apresentarProximaCircular(cardId) : null;
             if (timeEl) {
                 timeEl.textContent = next && next.encontrado ? next.label : (next ? next.label : 'Sem horário');
-                timeEl.className = 'point-next-time ' + (next && next.situacao === 'no_ponto' ? 'now' : 'waiting');
+                timeEl.className = 'point-next-time waiting';
             }
             if (rangeEl) rangeEl.textContent = next && next.encontrado && next.faixa ? '≈ ' + next.faixa.label : '';
         });
