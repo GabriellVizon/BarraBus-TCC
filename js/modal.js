@@ -7,6 +7,7 @@
   var onFavToggleCallback = null;
   var currentData = null;
   var currentTab = 'horarios';
+  var scheduleExpanded = true;
   var liveTimer = null;
   var routeState = {};
   var returnFocus = null;
@@ -142,6 +143,7 @@
     routeState = {};
     currentData = data;
     currentTab = 'horarios';
+    scheduleExpanded = true;
     syncLocation();
     modalEl.querySelectorAll('.modal-tab-btn').forEach(function (btn) {
       btn.classList.toggle('active', btn.getAttribute('data-tab') === 'horarios');
@@ -404,8 +406,13 @@
 
   function renderScheduleCircular(el, data) {
     var old = el.querySelector('details'), opened = old && old.open;
-    el.innerHTML = CircularUI.schedule(data.ponto.id, getCurrentDayType(), true);
+    el.innerHTML = CircularUI.schedule(data.ponto.id, getCurrentDayType(), scheduleExpanded);
     var details = el.querySelector('details'); if (details && opened) details.open = true;
+    var expand = el.querySelector('#scheduleFutureToggle');
+    if (expand) expand.addEventListener('click', function () {
+      scheduleExpanded = !scheduleExpanded;
+      renderScheduleCircular(el, data);
+    });
   }
 
   function renderRouteTab(el, data) {
