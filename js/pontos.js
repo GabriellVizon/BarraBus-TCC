@@ -737,6 +737,16 @@
             state.scheduleExpanded = !state.scheduleExpanded;
             renderScheduleTable();
         });
+        highlightNextTime();
+    }
+
+    function highlightNextTime() {
+        if (state.selectedPointId == null || !els.scheduleDynamicContent) return;
+        var next = computeNextForSchedule();
+        if (els.selectedNext) els.selectedNext.textContent = next.label;
+        els.scheduleDynamicContent.querySelectorAll('.circular-time strong').forEach(function (el) {
+            el.classList.toggle('active-time', el.textContent.trim() === next.time);
+        });
     }
 
 
@@ -788,16 +798,7 @@
             var expand = body.querySelector('#scheduleFutureToggle');
             if (expand) expand.addEventListener('click', function () { state.scheduleExpanded = !state.scheduleExpanded; renderScheduleTable(); });
         }
-        if (state.selectedPointId != null) {
-            var ponto = state.pontos.find(function (p) { return Number(p.id) === Number(state.selectedPointId); });
-            if (ponto) {
-                var next = computeNextForSchedule();
-                if (els.selectedNext) els.selectedNext.textContent = next.label;
-                if (els.scheduleDynamicContent) els.scheduleDynamicContent.querySelectorAll('.schedule-time').forEach(function (el) {
-                    el.classList.toggle('active-time', el.textContent.trim() === next.time);
-                });
-            }
-        }
+        if (state.selectedPointId != null) highlightNextTime();
         document.querySelectorAll('.point-card').forEach(function (card) {
             var cardId = Number(card.getAttribute('data-point-id'));
             var timeEl = card.querySelector('.point-next-time');
