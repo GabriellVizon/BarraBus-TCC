@@ -48,6 +48,7 @@ async function init() {
   setupOfflineDetection();
   observeLocationPermission(function () {
     state.gpsDenied = true;
+    if (typeof setGpsDeniedPersisted === 'function') setGpsDeniedPersisted(true);
     clearUserLocation();
     setLocationStatus('Localização indisponível', 'Busca manual disponível', '--');
   });

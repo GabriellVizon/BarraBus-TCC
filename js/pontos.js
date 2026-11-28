@@ -70,6 +70,7 @@
         setInterval(refreshLiveDepartures, 30000);
         observeLocationPermission(function () {
             state.gpsDenied = true;
+            if (typeof setGpsDeniedPersisted === 'function') setGpsDeniedPersisted(true);
             clearUserLocation();
             if (els.locationStatus) els.locationStatus.textContent = 'GPS INDISPONÍVEL';
         });
