@@ -276,6 +276,11 @@
     font-weight: 600;
 }
 
+.circular-time strong.active-time {
+    color: var(--red);
+    font-weight: 800;
+}
+
 .schedule-note {
     margin-top: 12px;
     color: var(--text-muted);
