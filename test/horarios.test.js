@@ -107,3 +107,9 @@ test('todos os pontos cadastrados possuem horários, incluindo as correspondênc
  assert.deepEqual(obterHorariosDoPonto(15,'uteis'),obterHorariosDoPonto(45,'uteis'));
  assert.deepEqual(obterHorariosDoPonto(11,'uteis'),obterHorariosDoPonto(10,'uteis'));
 });
+
+test('JSON de horarios passa a orientar as saidas calculadas',()=>{
+  const json=JSON.parse(fs.readFileSync(path.join(root,'dados/horarios.json')));
+  assert.equal(aplicarHorariosCircular(json),true);
+  for(const d of ['uteis','sabado','domingo'])assert.deepEqual(obterSaidasDoDiaCircular(d),json[d]);
+});

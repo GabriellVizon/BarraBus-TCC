@@ -100,6 +100,7 @@ async function init() {
     if (cached) {
       state.pontos = cached.pontos || [];
       state.horarios = cached.horarios || [];
+      if (typeof aplicarHorariosCircular === 'function') aplicarHorariosCircular(state.horarios);
       if (typeof setPontosCircular === 'function') setPontosCircular(state.pontos);
       if (state.distanceCache) state.distanceCache.invalidate();
       initModalOnce();
@@ -131,6 +132,7 @@ async function carregarDados() {
   const [pontos, horarios] = await Promise.all([pontosRes.json(), horariosRes.json()]);
   state.pontos = pontos;
   state.horarios = horarios;
+  if (typeof aplicarHorariosCircular === 'function') aplicarHorariosCircular(state.horarios);
   if (typeof setPontosCircular === 'function') setPontosCircular(state.pontos);
 }
 

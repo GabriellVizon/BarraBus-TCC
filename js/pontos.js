@@ -106,6 +106,7 @@
             if (cached) {
                 state.pontos = Array.isArray(cached.pontos) ? cached.pontos : [];
                 state.horarios = Array.isArray(cached.horarios) ? cached.horarios : [];
+                if (typeof aplicarHorariosCircular === 'function') aplicarHorariosCircular(state.horarios);
                 if (typeof setPontosCircular === 'function') setPontosCircular(state.pontos);
                 state.distanceCache.invalidate();
                 initModalOnce();
@@ -127,6 +128,7 @@
             if (cached) {
                 state.pontos = Array.isArray(cached.pontos) ? cached.pontos : [];
                 state.horarios = Array.isArray(cached.horarios) ? cached.horarios : [];
+                if (typeof aplicarHorariosCircular === 'function') aplicarHorariosCircular(state.horarios);
                 if (typeof setPontosCircular === 'function') setPontosCircular(state.pontos);
                 state.distanceCache.invalidate();
                 initModalOnce();
@@ -150,6 +152,7 @@
         }).then(function (data) {
             state.pontos = Array.isArray(data[0]) ? data[0] : [];
             state.horarios = Array.isArray(data[1]) ? data[1] : [];
+            if (typeof aplicarHorariosCircular === 'function') aplicarHorariosCircular(state.horarios);
             if (typeof setPontosCircular === 'function') setPontosCircular(state.pontos);
             if (state.distanceCache) state.distanceCache.invalidate();
             saveCache(state.pontos, state.horarios);
