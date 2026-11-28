@@ -245,11 +245,10 @@
           time: pass.horario,
           label: pass.label,
           minutes: pass.minutosRestantes,
-          situacao: pass.situacao,
-          faixa: pass.faixa
+          situacao: pass.situacao
         };
       }
-      return { time: '--', label: pass.mensagem || 'Sem horário', minutes: Infinity, situacao: pass.situacao, faixa: null };
+      return { time: '--', label: pass.mensagem || 'Sem horário', minutes: Infinity, situacao: pass.situacao };
     }
     return getNextDeparture(currentData.horarios);
   }

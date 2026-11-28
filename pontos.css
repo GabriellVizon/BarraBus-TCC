@@ -564,12 +564,6 @@
     font-weight: 600;
 }
 
-.point-chip.range-chip {
-    font-weight: 500;
-    font-size: 10px;
-    white-space: nowrap;
-}
-
 /* ========== SHOW MORE ========== */
 .show-more-container {
     display: flex;

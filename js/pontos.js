@@ -439,8 +439,8 @@
         if (!ponto) return;
         var pass = typeof encontrarPassagens === 'function' ? encontrarPassagens(ponto.id) : { encontrado: false, mensagem: 'Sem horário' };
         var next = pass.encontrado
-            ? { time: pass.horario, label: pass.label, minutes: pass.minutosRestantes, faixa: pass.faixa, aviso: pass.aviso, tipo: pass.tipo, situacao: pass.situacao }
-            : { time: '--', label: pass.mensagem || 'Sem horário', minutes: Infinity, faixa: null };
+            ? { time: pass.horario, label: pass.label, minutes: pass.minutosRestantes, aviso: pass.aviso, tipo: pass.tipo, situacao: pass.situacao }
+            : { time: '--', label: pass.mensagem || 'Sem horário', minutes: Infinity };
         var distancia = state.userPosition && hasCoords(ponto)
             ? distanceKm(state.userPosition.lat, state.userPosition.lng, Number(ponto.lat), Number(ponto.lng))
             : null;
@@ -801,13 +801,11 @@
         document.querySelectorAll('.point-card').forEach(function (card) {
             var cardId = Number(card.getAttribute('data-point-id'));
             var timeEl = card.querySelector('.point-next-time');
-            var rangeEl = card.querySelector('.range-chip');
             var next = typeof apresentarProximaCircular === 'function' ? apresentarProximaCircular(cardId) : null;
             if (timeEl) {
                 timeEl.textContent = next && next.encontrado ? next.label : (next ? next.label : 'Sem horário');
                 timeEl.className = 'point-next-time ' + (next && next.situacao === 'no_ponto' ? 'now' : 'waiting');
             }
-            if (rangeEl) rangeEl.textContent = next && next.encontrado && next.faixa ? '≈ ' + next.faixa.label : '';
         });
     }
 
